@@ -101,13 +101,11 @@ msgstr ""
 msgid "offers"
 msgstr ""
 
-#. URLs: https://campground.bonfire.cafe/settings/instance/extensions https://campground.bonfire.cafe/settings/user/extensions
 #: lib/web/pages/home/home_live.ex:17
 #, elixir-autogen, elixir-format
 msgid "BreadPub"
 msgstr ""
 
-#. URLs: https://campground.bonfire.cafe/settings/instance/extensions https://campground.bonfire.cafe/settings/user/extensions
 #: lib/web/pages/home/home_live.ex:21
 #: lib/web/pages/home/home_live.ex:21
 #, elixir-autogen, elixir-format
