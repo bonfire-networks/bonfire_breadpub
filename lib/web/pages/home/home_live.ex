@@ -120,26 +120,31 @@ defmodule Bonfire.Breadpub.Web.HomeLive do
         receiver: $receiver,
         status: "open",
       },
-      limit: 200
+      first: 200
     ) {
-        id
-        name
-        has_point_in_time
-        note
-        provider {
-          name
+      edges {
+        node {
           id
-          display_username
-        }
-        receiver {
           name
-          id
-          display_username
+          has_point_in_time
+          note
+          provider {
+            name
+            id
+            display_username
+          }
+          receiver {
+            name
+            id
+            display_username
+          }
         }
       }
+    }
   }
   """
-  def intents(params \\ %{}, socket), do: liveql(socket, :intents, params)
+  def intents(params \\ %{}, socket),
+    do: Bonfire.API.GraphQL.connection_nodes(liveql(socket, :intents, params))
 
   def handle_event("toggle_intent_type", %{"id" => id}, socket) do
     debug(id)
