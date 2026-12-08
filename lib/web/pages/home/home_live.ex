@@ -60,7 +60,7 @@ defmodule Bonfire.Breadpub.Web.HomeLive do
 
   def handle_params(%{"tab" => "my-needs" = tab} = _params, _url, socket) do
     current_user = current_user_required!(socket)
-    intents = intents(%{receiver: "me"}, socket)
+    intents = intents(%{receiver: [current_user.id]}, socket)
 
     # debug(intents)
 
@@ -73,7 +73,7 @@ defmodule Bonfire.Breadpub.Web.HomeLive do
 
   def handle_params(%{"tab" => "my-offers" = tab} = _params, _url, socket) do
     current_user = current_user_required!(socket)
-    intents = intents(%{provider: "me"}, socket)
+    intents = intents(%{provider: [current_user.id]}, socket)
     # debug(intents)
     {:noreply,
      assign(socket,
@@ -113,12 +113,12 @@ defmodule Bonfire.Breadpub.Web.HomeLive do
   # classified_as: "#{Bonfire.Breadpub.remote_tag_id}"
 
   @graphql """
-  query($provider: ID, $receiver: ID) {
+  query($provider: [ID!], $receiver: [ID!]) {
     intents(
       filter:{
-        provider: $provider,
-        receiver: $receiver,
-        status: "open",
+        providerId: $provider,
+        receiverId: $receiver,
+        finished: false,
       },
       first: 200
     ) {
